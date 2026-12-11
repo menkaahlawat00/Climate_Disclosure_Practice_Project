@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDP — Blank Questionnaire & Guide</title>
+<style>
+:root {
+  --bg: #fbfaf8;
+  --surface: #ffffff;
+  --text: #1f2421;
+  --text-secondary: #5b625d;
+  --border: #e2e0da;
+  --accent: #2f6f4f;
+  --accent-soft: #eaf3ee;
+  --gap-bg: #fdf3ee;
+  --gap-text: #9a4a2e;
+  --code-bg: #f1efe9;
+  --radius: 10px;
+  --maxw: 880px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15181a;
+    --surface: #1d2124;
+    --text: #e9ece9;
+    --text-secondary: #a3aaa4;
+    --border: #2d3235;
+    --accent: #6fbf94;
+    --accent-soft: #1d2a23;
+    --gap-bg: #2b211c;
+    --gap-text: #e0916e;
+    --code-bg: #23272a;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+}
+.topbar {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  padding: 0.9rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.topbar nav {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  font-size: 0.82rem;
+}
+.topbar a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.topbar a:hover { color: var(--accent); text-decoration: underline; }
+.topbar a.current { color: var(--accent); font-weight: 600; }
+main {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 5rem;
+}
+h1 {
+  font-size: 1.7rem;
+  margin: 0 0 0.3rem;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 1.25rem;
+  margin: 2.2rem 0 0.8rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border);
+  letter-spacing: -0.005em;
+}
+h2:first-of-type { border-top: none; padding-top: 0; }
+h3 {
+  font-size: 1.04rem;
+  margin: 1.6rem 0 0.6rem;
+  color: var(--accent);
+}
+p { margin: 0.7rem 0; }
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2rem 0;
+}
+blockquote {
+  margin: 1rem 0;
+  padding: 0.7rem 1rem;
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  color: var(--text-secondary);
+  font-size: 0.93rem;
+}
+blockquote p { margin: 0.3rem 0; }
+code {
+  background: var(--code-bg);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.88em;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.1rem 0;
+  font-size: 0.89rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+th, td {
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th {
+  background: var(--accent-soft);
+  font-weight: 600;
+  color: var(--accent);
+}
+tr:last-child td { border-bottom: none; }
+ul, ol { padding-left: 1.4rem; }
+li { margin: 0.3rem 0; }
+strong { font-weight: 650; }
+em { color: var(--text-secondary); }
+::selection { background: var(--accent-soft); }
+.meta {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+.gap-tag {
+  display: inline-block;
+  background: var(--gap-bg);
+  color: var(--gap-text);
+  border-radius: 4px;
+  padding: 0 0.3rem;
+  font-weight: 700;
+  font-size: 0.85em;
+}
+footer {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 1.5rem 3rem;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+</style>
+</head>
+<body>
+<div class="topbar"><nav><a href="index.html" class="">Index</a>
+<a href="cdp_questionnaire_blank_and_guide.html" class="current">CDP — Blank Questionnaire & Guide</a>
+<a href="cdp_filled_response.html" class="">CDP — Filled Response</a>
+<a href="cdp_score_estimate.html" class="">CDP — Score Estimate & Gap Analysis</a>
+<a href="ecovadis_questionnaire_blank_and_guide.html" class="">EcoVadis — Blank Questionnaire & Guide</a>
+<a href="ecovadis_filled_response.html" class="">EcoVadis — Filled Response</a>
+<a href="ecovadis_score_estimate.html" class="">EcoVadis — Score Estimate & Gap Analysis</a>
+<a href="ca_climate_applicability_memo.html" class="">CA Climate Laws — Applicability Memo</a>
+<a href="sb253_blank_and_guide.html" class="">SB 253 — Blank Disclosure & Guide</a>
+<a href="sb253_filled_response.html" class="">SB 253 — Filled Disclosure</a>
+<a href="sb253_compliance_readiness.html" class="">SB 253 — Compliance Readiness</a>
+<a href="sb261_blank_and_guide.html" class="">SB 261 — Blank Report & Guide</a>
+<a href="sb261_filled_response.html" class="">SB 261 — Filled Report</a>
+<a href="sb261_compliance_readiness.html" class="">SB 261 — Compliance Readiness</a></nav></div>
+<main>
+<h1>CDP Climate Change Questionnaire — Practice Version (Blank + Answer Guide)</h1>
+<blockquote>
+<p><strong>Note on authenticity:</strong> CDP's live platform questions sit behind a reporting-year
+account and are not fully public. This is a <strong>representative reconstruction</strong> built
+from CDP's publicly documented module structure and content areas (see
+<code>../frameworks/cdp_structure.md</code>) — close to the real thing in shape and intent, but
+not a verbatim copy of the live question text or question numbering. Scoped to the
+core climate-relevant modules (1, 2, 3, 4, 5, 6, 7); Forests, Water, and Plastics
+modules are skipped for this exercise.</p>
+</blockquote>
+<p>Each question below is followed by a <em>— Guidance:</em> line explaining what CDP is actually
+testing for and how a response-writer should approach it. The filled-in version of this
+exact questionnaire is in <code>cdp_filled_response.md</code>.</p>
+<hr />
+<h2>Module 1 — Introduction</h2>
+<p><strong>1.1</strong> State the reporting year and the boundary of this disclosure (entities included).
+<em>— Guidance: Simple, but gets this wrong often. The boundary here must match the
+consolidation approach stated in Module 6 and the entity list used for every emissions
+figure later — inconsistency between modules is one of the most common scoring
+deductions.</em></p>
+<p><strong>1.2</strong> Provide a description of your organization's activities.
+<em>— Guidance: Keep it factual and specific (industry, products, geography, scale) — this
+sets context for how CDP's analysts judge whether later risk/opportunity answers are
+plausible and complete for a company of this profile.</em></p>
+<h2>Module 2 — Identification, Assessment &amp; Management of Risks and Opportunities</h2>
+<p><strong>2.1</strong> Describe your process for identifying, assessing, and prioritizing
+climate-related risks and opportunities. Does it cover short-, medium-, and long-term
+horizons? How are risks/opportunities integrated into overall risk management?
+<em>— Guidance: CDP wants a </em>process<em> description, not a list of risks (that's Module 3).
+Name who does this (a role/team), how often, and what triggers a reassessment. "We
+informally consider this" scores far below "our EHS &amp; Sustainability team runs an annual
+climate risk screening integrated into the enterprise risk register."</em></p>
+<h2>Module 3 — Disclosure of Risks and Opportunities</h2>
+<p><strong>3.1</strong> Identify your most significant climate-related risk(s). For each: risk type
+(physical — acute/chronic, or transition — policy/market/technology/reputation), time
+horizon, description, and estimated financial impact (qualitative is acceptable if
+quantification isn't available, but say why).
+<em>— Guidance: Generic risks ("regulatory risk") score poorly. CDP wants a plausible,
+specific mechanism: what regulation, what happens to the business, roughly how much it
+could cost or save. A believable estimate beats a precise-sounding but unsupported one.</em></p>
+<p><strong>3.2</strong> Identify your most significant climate-related opportunity(ies), same detail
+level as above.
+<em>— Guidance: Don't skip this — most companies under-report opportunities relative to
+risks, and CDP explicitly scores for balance.</em></p>
+<h2>Module 4 — Governance</h2>
+<p><strong>4.1</strong> Is there board-level oversight of climate-related issues? Describe the
+mechanism (committee, individual director, frequency of review).
+<em>— Guidance: "Yes, the board is aware" without a mechanism scores as effectively "no."
+Name the committee/person and the review cadence.</em></p>
+<p><strong>4.2</strong> Does the organization have a position or committee below the board with
+climate-related responsibility? Describe reporting lines to the board.
+<em>— Guidance: This is where most mid-size companies actually operate — be specific about
+title and reporting line even if the board-level mechanism in 4.1 is thin.</em></p>
+<p><strong>4.3</strong> Are climate-related issues included in employee/executive incentive schemes? If
+yes, which roles, and is the incentive monetary or non-monetary?
+<em>— Guidance: A real gap for most companies without a mature program — better to answer
+honestly "no" than imply a loose, informal connection counts.</em></p>
+<h2>Module 5 — Business Strategy</h2>
+<p><strong>5.1</strong> Have climate-related risks and opportunities influenced your business strategy
+and/or financial planning? Describe where and how (e.g., capital allocation, R&amp;D,
+M&amp;A, products/services).
+<em>— Guidance: Needs a concrete example tied to an actual decision or investment, not a
+general statement of intent.</em></p>
+<p><strong>5.2</strong> Does your organization use climate scenario analysis to inform strategy? If yes,
+which scenario(s) (e.g., a specific IEA or NGFS pathway) and what time horizon?
+<em>— Guidance: This is a genuine leadership-band marker. Most mid-size companies
+legitimately answer "no" here — that's fine and should be stated plainly rather than
+implied otherwise.</em></p>
+<p><strong>5.3</strong> Do you have a documented low-carbon transition plan? If yes, what does it cover
+(targets, capex, phase-out dates, etc.)? If no, are there plans to develop one?
+<em>— Guidance: A transition plan is increasingly treated as a management/leadership-band
+gate. Answer in terms of what specific plan elements actually exist today versus what's
+aspirational.</em></p>
+<h2>Module 6 — Environmental Performance: Consolidation Approach</h2>
+<p><strong>6.1</strong> What is your organizational boundary / consolidation approach for the emissions
+data reported (operational control, financial control, or equity share)? What is the
+base year, and why was it chosen?
+<em>— Guidance: Must match Module 1's stated boundary exactly. Base year choice should have
+a stated rationale (first year of reliable data, alignment with a target-setting year,
+etc.) — "arbitrary" base years are a common, avoidable weak point.</em></p>
+<h2>Module 7 — Climate Change</h2>
+<h3>7A. Targets and Performance</h3>
+<p><strong>7A.1</strong> Do you have an emissions reduction target? For each target: type
+(absolute/intensity), scope(s) covered, base year, target year, % reduction, and current
+progress.
+<em>— Guidance: Progress reporting is where most companies go quiet after the first
+disclosure year — CDP specifically checks whether progress is updated year over year, not
+just restated.</em></p>
+<p><strong>7A.2</strong> Do you have a net-zero commitment? If yes, target year and scope coverage
+(Scope 1+2 only, or 1+2+3). If no, is one planned?
+<em>— Guidance: Don't claim "net-zero" language loosely — CDP (and increasingly regulators)
+treat an unqualified net-zero claim without a credible plan as a red flag, not a
+strength.</em></p>
+<h3>7B. Emissions Methodology</h3>
+<p><strong>7B.1</strong> What standard/protocol was used to calculate emissions (e.g., GHG Protocol
+Corporate Standard)? Has any of the reported data been third-party verified? If yes, to
+what standard and assurance level (limited/reasonable), and for which scopes?</p>
+<h3>7C. Emissions Data — Scope 1 and Scope 2</h3>
+<p><strong>7C.1</strong> Report gross global Scope 1 emissions (metric tons CO2e).</p>
+<p><strong>7C.2</strong> Report gross global Scope 2 emissions — both location-based and market-based
+methods (metric tons CO2e).
+<em>— Guidance for 7C.1/7C.2: If market-based ≠ location-based, explain why (RECs, green
+tariffs, PPAs purchased). If they're equal, say explicitly that no contractual
+instruments have been purchased — don't leave it ambiguous.</em></p>
+<h3>7D. Emissions Data — Scope 3</h3>
+<p><strong>7D.1</strong> Report Scope 3 emissions broken out by each of the GHG Protocol's 15
+categories. For each category, state the figure (or "not relevant"/"not yet
+calculated" with a reason) and the calculation methodology used (spend-based,
+activity-based, hybrid, supplier-specific, etc.).
+<em>— Guidance: This is the single highest-effort question in the questionnaire and the
+one most likely to be incomplete. CDP explicitly rewards </em>coverage<em> — a company that
+screens all 15 categories and transparently marks most as "screened, immaterial" scores
+better than one that silently reports only the 2-3 categories it happens to have data
+for.</em></p>
+<h3>7E. Emissions Intensity &amp; Trend</h3>
+<p><strong>7E.1</strong> Report an emissions intensity figure (e.g., per unit revenue or per FTE) for
+Scope 1+2, and explain the year-over-year change in both absolute and intensity terms.
+<em>— Guidance: "Emissions went up because revenue grew" is a legitimate and common answer
+— CDP wants the </em>reason<em>, not just the number.</em></p>
+<h3>7F. Energy</h3>
+<p><strong>7F.1</strong> Report total energy consumption by source (fuel combustion by type,
+purchased/acquired electricity, heat/steam/cooling), and the renewable vs.
+non-renewable split.</p>
+<h3>7G. Carbon Pricing</h3>
+<p><strong>7G.1</strong> Do you use an internal price on carbon in business decision-making? Are any of
+your operations regulated under an external carbon pricing system (ETS, carbon tax)? If
+yes to either, describe how it's applied.</p>
+<h3>7H. Engagement</h3>
+<p><strong>7H.1</strong> Do you engage with your value chain (suppliers and/or customers) on climate
+issues? Describe the mechanism (e.g., supplier questionnaires, scorecards, targets
+cascaded contractually).</p>
+<p><strong>7H.2</strong> Do you engage in climate policy at a trade association or direct advocacy
+level? Describe your position(s).</p>
+<hr />
+<p><em>End of practice questionnaire. 20 questions across 7 modules — a real CDP submission
+runs longer and includes Forests/Water/Plastics modules where material, which are
+intentionally out of scope for this exercise.</em></p>
+</main>
+<footer>Climate Disclosure Practice Project &middot; Southern Provisions Distribution Co. (simulated) &middot; practice estimates, not official scores or legal advice</footer>
+</body>
+</html>

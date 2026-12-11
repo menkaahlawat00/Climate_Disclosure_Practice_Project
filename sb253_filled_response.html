@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SB 253 — Filled Disclosure</title>
+<style>
+:root {
+  --bg: #fbfaf8;
+  --surface: #ffffff;
+  --text: #1f2421;
+  --text-secondary: #5b625d;
+  --border: #e2e0da;
+  --accent: #2f6f4f;
+  --accent-soft: #eaf3ee;
+  --gap-bg: #fdf3ee;
+  --gap-text: #9a4a2e;
+  --code-bg: #f1efe9;
+  --radius: 10px;
+  --maxw: 880px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15181a;
+    --surface: #1d2124;
+    --text: #e9ece9;
+    --text-secondary: #a3aaa4;
+    --border: #2d3235;
+    --accent: #6fbf94;
+    --accent-soft: #1d2a23;
+    --gap-bg: #2b211c;
+    --gap-text: #e0916e;
+    --code-bg: #23272a;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+}
+.topbar {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  padding: 0.9rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.topbar nav {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  font-size: 0.82rem;
+}
+.topbar a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.topbar a:hover { color: var(--accent); text-decoration: underline; }
+.topbar a.current { color: var(--accent); font-weight: 600; }
+main {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 5rem;
+}
+h1 {
+  font-size: 1.7rem;
+  margin: 0 0 0.3rem;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 1.25rem;
+  margin: 2.2rem 0 0.8rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border);
+  letter-spacing: -0.005em;
+}
+h2:first-of-type { border-top: none; padding-top: 0; }
+h3 {
+  font-size: 1.04rem;
+  margin: 1.6rem 0 0.6rem;
+  color: var(--accent);
+}
+p { margin: 0.7rem 0; }
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2rem 0;
+}
+blockquote {
+  margin: 1rem 0;
+  padding: 0.7rem 1rem;
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  color: var(--text-secondary);
+  font-size: 0.93rem;
+}
+blockquote p { margin: 0.3rem 0; }
+code {
+  background: var(--code-bg);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.88em;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.1rem 0;
+  font-size: 0.89rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+th, td {
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th {
+  background: var(--accent-soft);
+  font-weight: 600;
+  color: var(--accent);
+}
+tr:last-child td { border-bottom: none; }
+ul, ol { padding-left: 1.4rem; }
+li { margin: 0.3rem 0; }
+strong { font-weight: 650; }
+em { color: var(--text-secondary); }
+::selection { background: var(--accent-soft); }
+.meta {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+.gap-tag {
+  display: inline-block;
+  background: var(--gap-bg);
+  color: var(--gap-text);
+  border-radius: 4px;
+  padding: 0 0.3rem;
+  font-weight: 700;
+  font-size: 0.85em;
+}
+footer {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 1.5rem 3rem;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+</style>
+</head>
+<body>
+<div class="topbar"><nav><a href="index.html" class="">Index</a>
+<a href="cdp_questionnaire_blank_and_guide.html" class="">CDP — Blank Questionnaire & Guide</a>
+<a href="cdp_filled_response.html" class="">CDP — Filled Response</a>
+<a href="cdp_score_estimate.html" class="">CDP — Score Estimate & Gap Analysis</a>
+<a href="ecovadis_questionnaire_blank_and_guide.html" class="">EcoVadis — Blank Questionnaire & Guide</a>
+<a href="ecovadis_filled_response.html" class="">EcoVadis — Filled Response</a>
+<a href="ecovadis_score_estimate.html" class="">EcoVadis — Score Estimate & Gap Analysis</a>
+<a href="ca_climate_applicability_memo.html" class="">CA Climate Laws — Applicability Memo</a>
+<a href="sb253_blank_and_guide.html" class="">SB 253 — Blank Disclosure & Guide</a>
+<a href="sb253_filled_response.html" class="current">SB 253 — Filled Disclosure</a>
+<a href="sb253_compliance_readiness.html" class="">SB 253 — Compliance Readiness</a>
+<a href="sb261_blank_and_guide.html" class="">SB 261 — Blank Report & Guide</a>
+<a href="sb261_filled_response.html" class="">SB 261 — Filled Report</a>
+<a href="sb261_compliance_readiness.html" class="">SB 261 — Compliance Readiness</a></nav></div>
+<main>
+<h1>SB 253 — Filled Disclosure (Practice)</h1>
+<p><strong>Entity:</strong> Southern Provisions Distribution Co. | <strong>Reporting fiscal year:</strong> FY2025 |
+<strong>Filing deadline modeled:</strong> November 10, 2026 | <strong>Status:</strong> DRAFT practice filing</p>
+<blockquote>
+<p>Built from <code>../data/southern_provisions_profile.md</code> and directly reusing the Scope 1/2
+figures already developed for <code>cdp_filled_response.md</code> — this is the real-world reuse
+CARB itself points toward by accepting CDP-format submissions. Applicability is
+assumed per <code>ca_climate_applicability_memo.md</code>, not independently re-confirmed here.</p>
+</blockquote>
+<h2>A. Entity &amp; Applicability Information</h2>
+<p><strong>A.1</strong> Southern Provisions Distribution Co. Headquartered in Atlanta, GA. State of
+formation not specified in available data — <span class="gap-tag">GAP</span>, and irrelevant to applicability
+regardless of what it turns out to be.</p>
+<p><strong>A.2</strong> FY2025 total revenue: $1.2B (clears the &gt;$1B threshold by a wide margin).
+California nexus basis: <strong>assumed</strong> per the applicability memo's stated practice
+overlay (California-sourced sales above the FTB threshold) — not confirmed by any fact
+in the source profile, which documents an eight-state southeastern footprint only.</p>
+<p><strong>A.3</strong> Reporting fiscal year: FY2025 (Jan 1 – Dec 31, 2025).</p>
+<h2>B. Organizational Boundary</h2>
+<p><strong>B.1</strong> Operational control. Includes: DC1 Atlanta, DC2 Nashville, DC3 Charlotte, the
+Atlanta corporate office, and the company-owned fleet (267 vehicles). No subsidiaries,
+joint ventures, or leased facilities outside operational control are identified. This
+matches the boundary used in the CDP filed response (Module 1.1, Module 6.1) exactly —
+the consistency check this field is meant to invite.</p>
+<h2>C. Scope 1 Emissions</h2>
+<p><strong>C.1</strong> Gross Scope 1 emissions, FY2025: <strong>22,692 tCO2e</strong>, by source:</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>tCO2e</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stationary combustion (natural gas)</td>
+<td>620</td>
+</tr>
+<tr>
+<td>Mobile combustion (fleet: diesel, gasoline, propane)</td>
+<td>20,642</td>
+</tr>
+<tr>
+<td>Fugitive emissions (refrigerant leakage: R-404A, R-448A, R-452A, R-410A)</td>
+<td>1,430</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>22,692</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>D. Scope 2 Emissions</h2>
+<p><strong>D.1</strong> Gross Scope 2 emissions, FY2025:
+- Location-based: <strong>11,506 tCO2e</strong>
+- Market-based: <strong>11,506 tCO2e</strong> — equal to location-based because no renewable energy
+  certificates, green tariffs, or power purchase agreements were purchased in FY2025.
+  Stated explicitly rather than left to be inferred.</p>
+<h2>E. Methodology &amp; Standard</h2>
+<p><strong>E.1</strong> GHG Protocol Corporate Accounting and Reporting Standard.</p>
+<p><strong>E.2</strong> EPA eGRID 2022 (electricity, by subregion: SRSO/Atlanta, SRCE/Nashville,
+SRVC/Charlotte); EPA Mandatory Reporting Rule, 40 CFR Part 98 (natural gas); EPA GHG
+Emission Factors Hub 2024 (diesel, gasoline, propane); IPCC AR5 (refrigerant GWPs).</p>
+<h2>F. Assurance</h2>
+<p><strong>F.1</strong> No third-party assurance has been obtained for this data. <strong>This is
+expected and compliant for a first-year (2026) submission</strong> — assurance is not required
+until reports filed in 2027. <strong>It is flagged here as the single highest-priority item
+to resolve before the 2027 filing</strong>, since limited assurance becomes mandatory at that
+point and this gap was already independently identified as the top CDP scoring
+priority (see <code>cdp_score_estimate.md</code>, item 1) — the same fix now carries actual
+penalty exposure under SB 253, not just a scoring consequence.</p>
+<h2>G. Submission &amp; Publication</h2>
+<p><strong>G.1</strong> Confidentiality review: not yet performed — <span class="gap-tag">GAP</span>, a necessary pre-submission
+step since the CARB intake platform has no redaction mechanism and the filing becomes
+public as submitted. Given the content here (aggregate emissions figures, facility
+locations, fleet composition), the practical exposure is low, but the review step
+itself should not be skipped procedurally.</p>
+<p><strong>G.2</strong> Submission channel: this disclosure is built in a format consistent with
+Southern Provisions' existing CDP Climate Change response (Modules 6–7C) — per CARB
+guidance, an entity's existing CDP-format Scope 1/2 disclosure can satisfy the SB 253
+content requirement for the same reporting year, whether submitted via CARB's Voluntary
+Reporting Intake Platform or another accepted channel.</p>
+<hr />
+<p><em>End of filled disclosure. See <code>sb253_compliance_readiness.md</code> for the filing-risk
+assessment.</em></p>
+</main>
+<footer>Climate Disclosure Practice Project &middot; Southern Provisions Distribution Co. (simulated) &middot; practice estimates, not official scores or legal advice</footer>
+</body>
+</html>

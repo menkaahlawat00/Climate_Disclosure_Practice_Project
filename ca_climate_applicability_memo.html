@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CA Climate Laws — Applicability Memo</title>
+<style>
+:root {
+  --bg: #fbfaf8;
+  --surface: #ffffff;
+  --text: #1f2421;
+  --text-secondary: #5b625d;
+  --border: #e2e0da;
+  --accent: #2f6f4f;
+  --accent-soft: #eaf3ee;
+  --gap-bg: #fdf3ee;
+  --gap-text: #9a4a2e;
+  --code-bg: #f1efe9;
+  --radius: 10px;
+  --maxw: 880px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15181a;
+    --surface: #1d2124;
+    --text: #e9ece9;
+    --text-secondary: #a3aaa4;
+    --border: #2d3235;
+    --accent: #6fbf94;
+    --accent-soft: #1d2a23;
+    --gap-bg: #2b211c;
+    --gap-text: #e0916e;
+    --code-bg: #23272a;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+}
+.topbar {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  padding: 0.9rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.topbar nav {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  font-size: 0.82rem;
+}
+.topbar a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.topbar a:hover { color: var(--accent); text-decoration: underline; }
+.topbar a.current { color: var(--accent); font-weight: 600; }
+main {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 5rem;
+}
+h1 {
+  font-size: 1.7rem;
+  margin: 0 0 0.3rem;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 1.25rem;
+  margin: 2.2rem 0 0.8rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border);
+  letter-spacing: -0.005em;
+}
+h2:first-of-type { border-top: none; padding-top: 0; }
+h3 {
+  font-size: 1.04rem;
+  margin: 1.6rem 0 0.6rem;
+  color: var(--accent);
+}
+p { margin: 0.7rem 0; }
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2rem 0;
+}
+blockquote {
+  margin: 1rem 0;
+  padding: 0.7rem 1rem;
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  color: var(--text-secondary);
+  font-size: 0.93rem;
+}
+blockquote p { margin: 0.3rem 0; }
+code {
+  background: var(--code-bg);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.88em;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.1rem 0;
+  font-size: 0.89rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+th, td {
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th {
+  background: var(--accent-soft);
+  font-weight: 600;
+  color: var(--accent);
+}
+tr:last-child td { border-bottom: none; }
+ul, ol { padding-left: 1.4rem; }
+li { margin: 0.3rem 0; }
+strong { font-weight: 650; }
+em { color: var(--text-secondary); }
+::selection { background: var(--accent-soft); }
+.meta {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+.gap-tag {
+  display: inline-block;
+  background: var(--gap-bg);
+  color: var(--gap-text);
+  border-radius: 4px;
+  padding: 0 0.3rem;
+  font-weight: 700;
+  font-size: 0.85em;
+}
+footer {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 1.5rem 3rem;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+</style>
+</head>
+<body>
+<div class="topbar"><nav><a href="index.html" class="">Index</a>
+<a href="cdp_questionnaire_blank_and_guide.html" class="">CDP — Blank Questionnaire & Guide</a>
+<a href="cdp_filled_response.html" class="">CDP — Filled Response</a>
+<a href="cdp_score_estimate.html" class="">CDP — Score Estimate & Gap Analysis</a>
+<a href="ecovadis_questionnaire_blank_and_guide.html" class="">EcoVadis — Blank Questionnaire & Guide</a>
+<a href="ecovadis_filled_response.html" class="">EcoVadis — Filled Response</a>
+<a href="ecovadis_score_estimate.html" class="">EcoVadis — Score Estimate & Gap Analysis</a>
+<a href="ca_climate_applicability_memo.html" class="current">CA Climate Laws — Applicability Memo</a>
+<a href="sb253_blank_and_guide.html" class="">SB 253 — Blank Disclosure & Guide</a>
+<a href="sb253_filled_response.html" class="">SB 253 — Filled Disclosure</a>
+<a href="sb253_compliance_readiness.html" class="">SB 253 — Compliance Readiness</a>
+<a href="sb261_blank_and_guide.html" class="">SB 261 — Blank Report & Guide</a>
+<a href="sb261_filled_response.html" class="">SB 261 — Filled Report</a>
+<a href="sb261_compliance_readiness.html" class="">SB 261 — Compliance Readiness</a></nav></div>
+<main>
+<h1>California SB 253 / SB 261 — Applicability Memo</h1>
+<p><strong>Subject:</strong> Southern Provisions Distribution Co. | <strong>Basis:</strong> facts in
+<code>../data/southern_provisions_profile.md</code>, tested against
+<code>../frameworks/sb253_sb261_structure.md</code></p>
+<blockquote>
+<p>This memo comes first, before any disclosure drafting, because it's the step real
+engagements most often skip under deadline pressure — and skipping it either wastes
+effort building a filing nobody needed, or (worse) misses a filing that actually was
+required. Both laws use the same two-part test: a revenue threshold, AND a California
+nexus test. Both must be true.</p>
+</blockquote>
+<h2>Test 1 — Revenue Threshold</h2>
+<table>
+<thead>
+<tr>
+<th>Law</th>
+<th>Threshold</th>
+<th>Southern Provisions FY2025 revenue</th>
+<th>Clears?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SB 253</td>
+<td>&gt; $1B</td>
+<td>$1.2B</td>
+<td>✅ Yes</td>
+</tr>
+<tr>
+<td>SB 261</td>
+<td>&gt; $500M</td>
+<td>$1.2B</td>
+<td>✅ Yes</td>
+</tr>
+</tbody>
+</table>
+<p>Southern Provisions clears the revenue bar for both laws comfortably. If this were the
+only test, the answer would be "yes, both apply." <strong>It isn't the only test.</strong></p>
+<h2>Test 2 — "Doing Business in California"</h2>
+<p>Reviewing every geographic fact in the source profile:
+- Headquarters: Atlanta, GA.
+- Distribution centers: DC1 Atlanta (GA), DC2 Nashville (TN), DC3 Charlotte (NC).
+- Corporate office: Atlanta, GA.
+- Fleet delivery footprint: ~4,200 customer locations across <strong>GA, TN, NC, SC, AL, FL,
+  MS, VA</strong> — eight southeastern states, explicitly enumerated, with no mention of
+  California or any west-coast operation.
+- Top suppliers (protein, produce, dairy, frozen, dry grocery, beverages, packaging): all
+  listed by region as "US Midwest/South," "SE US," "Tennessee, Georgia," "National," or
+  "Georgia, Alabama" — again, no California presence.
+- Business travel: domestic flights "Atlanta ↔ Nashville, Charlotte, Chicago, Dallas,
+  NYC"; international flights to Europe and Asia for trade shows. No California
+  destinations listed.</p>
+<p><strong>Finding: no evidence of California nexus anywhere in the available profile</strong> — no
+facility, no payroll, no property, and critically, no disclosed California sales. Based
+strictly on what's documented, Southern Provisions does <strong>not</strong> clear the "doing
+business in California" test, despite clearing the revenue threshold for both laws by a
+wide margin.</p>
+<h2>Conclusion</h2>
+<p><strong>As documented, Southern Provisions is likely out of scope for both SB 253 and
+SB 261</strong> — not because it's too small, but because it appears to have no California
+footprint at all. This is exactly the kind of company a revenue-threshold headline
+("over $1B? You're covered") would wrongly sweep in, and exactly why Test 2 exists as a
+separate, mandatory check.</p>
+<p><strong>The one open question a real engagement would still need to close out:</strong> the FTB's
+sales-sourcing test counts California-<em>sourced</em> sales, which can include indirect
+exposure (e.g., a national account headquartered elsewhere that has California
+locations billed centrally, drop-shipped goods reaching a California end customer, or
+e-commerce). The source profile describes "institutional buyers" and "~4,200 customer
+locations" without naming every account — it is not airtight proof of zero California
+revenue, only an absence of evidence of any. A real applicability determination would
+require pulling actual California-sourced sales figures against the FTB's current
+threshold (~$757,070 for 2025) before closing the file either way.</p>
+<h2>Proceeding With This Exercise Anyway</h2>
+<p>The point of this practice project is to build familiarity with what filling in these
+disclosures actually feels like — not to stop at "probably not applicable." <strong>For the
+remaining deliverables in this project, we proceed under an explicit, stated
+assumption:</strong> that a real sales-sourcing review <em>would</em> turn up California-sourced
+revenue above the FTB threshold, bringing Southern Provisions into scope for both laws.
+This assumption is a deliberate overlay for practice purposes, not a conclusion
+supported by the source data — every filled-response deliverable that follows should be
+read with that caveat in mind, the same way the CDP and EcoVadis deliverables flagged
+their own gaps rather than silently filling them in.</p>
+<h2>Scope Given the Litigation Status (see framework doc, Section 4)</h2>
+<p>Even under the above assumption, what's actually being practiced differs by
+requirement, because not everything is currently enforceable:</p>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>In scope by revenue+nexus assumption?</th>
+<th>Currently enforceable?</th>
+<th>What this exercise builds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SB 253 — Scope 1 &amp; 2</td>
+<td>Yes</td>
+<td><strong>Yes</strong> — Nov 10, 2026 deadline is live</td>
+<td>Full disclosure + readiness assessment</td>
+</tr>
+<tr>
+<td>SB 253 — Scope 3</td>
+<td>Yes</td>
+<td>No — enjoined</td>
+<td>Not built; noted as future-dated and currently blocked</td>
+</tr>
+<tr>
+<td>SB 261 — TCFD report</td>
+<td>Yes</td>
+<td>No — enjoined, enforcement also separately paused by CARB</td>
+<td>Built anyway, as good practice / investor-expectation prep, with enforceability status stated plainly</td>
+</tr>
+</tbody>
+</table>
+</main>
+<footer>Climate Disclosure Practice Project &middot; Southern Provisions Distribution Co. (simulated) &middot; practice estimates, not official scores or legal advice</footer>
+</body>
+</html>

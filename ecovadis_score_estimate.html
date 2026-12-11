@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EcoVadis — Score Estimate & Gap Analysis</title>
+<style>
+:root {
+  --bg: #fbfaf8;
+  --surface: #ffffff;
+  --text: #1f2421;
+  --text-secondary: #5b625d;
+  --border: #e2e0da;
+  --accent: #2f6f4f;
+  --accent-soft: #eaf3ee;
+  --gap-bg: #fdf3ee;
+  --gap-text: #9a4a2e;
+  --code-bg: #f1efe9;
+  --radius: 10px;
+  --maxw: 880px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15181a;
+    --surface: #1d2124;
+    --text: #e9ece9;
+    --text-secondary: #a3aaa4;
+    --border: #2d3235;
+    --accent: #6fbf94;
+    --accent-soft: #1d2a23;
+    --gap-bg: #2b211c;
+    --gap-text: #e0916e;
+    --code-bg: #23272a;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+}
+.topbar {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  padding: 0.9rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.topbar nav {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  font-size: 0.82rem;
+}
+.topbar a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.topbar a:hover { color: var(--accent); text-decoration: underline; }
+.topbar a.current { color: var(--accent); font-weight: 600; }
+main {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 5rem;
+}
+h1 {
+  font-size: 1.7rem;
+  margin: 0 0 0.3rem;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 1.25rem;
+  margin: 2.2rem 0 0.8rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border);
+  letter-spacing: -0.005em;
+}
+h2:first-of-type { border-top: none; padding-top: 0; }
+h3 {
+  font-size: 1.04rem;
+  margin: 1.6rem 0 0.6rem;
+  color: var(--accent);
+}
+p { margin: 0.7rem 0; }
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2rem 0;
+}
+blockquote {
+  margin: 1rem 0;
+  padding: 0.7rem 1rem;
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  color: var(--text-secondary);
+  font-size: 0.93rem;
+}
+blockquote p { margin: 0.3rem 0; }
+code {
+  background: var(--code-bg);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.88em;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.1rem 0;
+  font-size: 0.89rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+th, td {
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th {
+  background: var(--accent-soft);
+  font-weight: 600;
+  color: var(--accent);
+}
+tr:last-child td { border-bottom: none; }
+ul, ol { padding-left: 1.4rem; }
+li { margin: 0.3rem 0; }
+strong { font-weight: 650; }
+em { color: var(--text-secondary); }
+::selection { background: var(--accent-soft); }
+.meta {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+.gap-tag {
+  display: inline-block;
+  background: var(--gap-bg);
+  color: var(--gap-text);
+  border-radius: 4px;
+  padding: 0 0.3rem;
+  font-weight: 700;
+  font-size: 0.85em;
+}
+footer {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 1.5rem 3rem;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+</style>
+</head>
+<body>
+<div class="topbar"><nav><a href="index.html" class="">Index</a>
+<a href="cdp_questionnaire_blank_and_guide.html" class="">CDP — Blank Questionnaire & Guide</a>
+<a href="cdp_filled_response.html" class="">CDP — Filled Response</a>
+<a href="cdp_score_estimate.html" class="">CDP — Score Estimate & Gap Analysis</a>
+<a href="ecovadis_questionnaire_blank_and_guide.html" class="">EcoVadis — Blank Questionnaire & Guide</a>
+<a href="ecovadis_filled_response.html" class="">EcoVadis — Filled Response</a>
+<a href="ecovadis_score_estimate.html" class="current">EcoVadis — Score Estimate & Gap Analysis</a>
+<a href="ca_climate_applicability_memo.html" class="">CA Climate Laws — Applicability Memo</a>
+<a href="sb253_blank_and_guide.html" class="">SB 253 — Blank Disclosure & Guide</a>
+<a href="sb253_filled_response.html" class="">SB 253 — Filled Disclosure</a>
+<a href="sb253_compliance_readiness.html" class="">SB 253 — Compliance Readiness</a>
+<a href="sb261_blank_and_guide.html" class="">SB 261 — Blank Report & Guide</a>
+<a href="sb261_filled_response.html" class="">SB 261 — Filled Report</a>
+<a href="sb261_compliance_readiness.html" class="">SB 261 — Compliance Readiness</a></nav></div>
+<main>
+<h1>EcoVadis — Score Estimate &amp; Gap Analysis</h1>
+<p><strong>Basis:</strong> The filled response in <code>ecovadis_filled_response.md</code>, scored against the
+four-theme / 21-criteria / Policy-Action-Results structure in
+<code>../frameworks/ecovadis_structure.md</code>.</p>
+<blockquote>
+<p><strong>This is a directional practice estimate, not an official EcoVadis score.</strong> Real
+EcoVadis scoring uses proprietary, industry-adjusted weightings across the seven
+management indicators that aren't public. Scores below are a reasoned 0–100 estimate
+per theme based on how many of each theme's criteria landed as Strong / Partial / Gap
+in the filled response — useful for seeing the <em>shape</em> of the result, not a number to
+quote externally.</p>
+</blockquote>
+<h2>Theme-by-Theme Estimate</h2>
+<table>
+<thead>
+<tr>
+<th>Theme</th>
+<th>Criteria</th>
+<th>Strong</th>
+<th>Partial</th>
+<th>Gap</th>
+<th>Estimated score</th>
+<th>Clears 30-pt medal floor?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Environment</strong></td>
+<td>9</td>
+<td>2 (Materials/Waste, Customer H&amp;S)</td>
+<td>3</td>
+<td>4</td>
+<td><strong>~40–45 / 100</strong></td>
+<td>✅ Yes</td>
+</tr>
+<tr>
+<td><strong>Labor &amp; Human Rights</strong></td>
+<td>7</td>
+<td>1 (Health &amp; Safety)</td>
+<td>2</td>
+<td>4</td>
+<td><strong>~25–30 / 100</strong></td>
+<td>⚠️ Borderline — likely just under</td>
+</tr>
+<tr>
+<td><strong>Ethics</strong></td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>3</td>
+<td><strong>~5–10 / 100</strong></td>
+<td>❌ No</td>
+</tr>
+<tr>
+<td><strong>Sustainable Procurement</strong></td>
+<td>2</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td><strong>~15–20 / 100</strong></td>
+<td>❌ No</td>
+</tr>
+<tr>
+<td><strong>Overall (unweighted average)</strong></td>
+<td>21</td>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>~22–26 / 100</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2>The Headline Finding: Medal Eligibility, Not Overall Score</h2>
+<p>EcoVadis requires <strong>every one of the four themes to clear 30 points</strong> before any medal
+(Bronze and up) can be awarded — a strong theme cannot buy back a weak one. On this
+estimate, <strong>three of four themes fail that floor</strong> (Labor &amp; Human Rights borderline,
+Ethics and Sustainable Procurement clearly below). That means:</p>
+<p><strong>Estimated outcome: No medal</strong>, independent of the ~22–26/100 overall average — and the
+overall average itself is a secondary problem compared to the floor failure. Even if
+Environment were pushed to a strong 70+, the company would still fail to medal while
+Ethics sits in single digits. <strong>This is the single most important takeaway from this
+exercise</strong>, and it's the opposite of where effort would intuitively go — most companies
+instinctively over-invest in Environment (because it's the theme with the most familiar,
+quantifiable data) while leaving Ethics undocumented purely through neglect, not because
+it's genuinely hard to fix.</p>
+<h2>Why Ethics Is at ~5–10, Specifically</h2>
+<p>All three Ethics criteria (Corruption, Anticompetitive Practices, Responsible
+Information Management) came back as a flat <span class="gap-tag">GAP</span> in the filled response — not weak,
+<em>absent</em>. This is extremely common for mid-size companies that have never been asked for
+this documentation before, and it is also the <strong>cheapest theme on this entire assessment
+to move</strong>: none of the three criteria require new infrastructure, certifications, or
+multi-year programs. A documented anti-corruption policy, a competition-compliance
+policy, and a data-handling/information-security policy — each realistically a short,
+internally-drafted document reviewed by legal/compliance — could plausibly take this
+theme from ~5–10 to 35–45 within a single assessment cycle, which is enough on its own
+to clear the medal floor for that theme.</p>
+<h2>Prioritized Gaps — What Would Actually Move the Result</h2>
+<ol>
+<li><strong>Draft and publish the three Ethics policies</strong> (anti-corruption, anticompetitive
+   practices, responsible information management). Highest leverage-per-effort item on
+   the entire list — directly targets the theme most likely to be blocking any medal at
+   all, and requires no new programs, only documentation.</li>
+<li><strong>Draft a supplier code of conduct covering both environmental and social
+   provisions</strong>, and extend the existing Scope 3 supplier engagement program (already
+   under way per Criterion 20) to reference it. This single document improves both
+   Sustainable Procurement criteria and the Labor &amp; Human Rights child/forced-labor
+   criterion simultaneously.</li>
+<li><strong>Close the Working Conditions disclosure gap honestly, not just the wage gap
+   itself</strong> — a published policy on wage-setting (even one that acknowledges the
+   warehouse entry-wage/living-wage gap and states a remediation timeline) scores far
+   better under EcoVadis' Policy pillar than silence, independent of whether the wage
+   itself has moved yet.</li>
+<li><strong>Document the existing H&amp;S training program.</strong> The TRIR result (2.8 vs. industry
+   4.2) is already a genuine strength — right now it's only captured at the Results
+   pillar. Naming the actual training program and its coverage/frequency would pick up
+   Policy and Action credit for a criterion that's already winning on Results alone.</li>
+<li><strong>Add a water-reduction target and a basic water policy.</strong> Consumption data already
+   exists (8,080,000 gal/year by facility) — the gap is entirely in the Policy/Action
+   pillars, not in having the underlying number.</li>
+<li><strong>Scenario-level stretch goal:</strong> build out Career Management &amp; Training and Social
+   Dialogue documentation. Lower priority than items 1–5 because they don't carry the
+   same medal-floor urgency, but they're the two remaining Labor &amp; Human Rights gaps
+   once Working Conditions and H&amp;S are addressed.</li>
+</ol>
+<h2>What's Already a Genuine Strength</h2>
+<ul>
+<li><strong>Materials, Chemicals &amp; Waste</strong>: an 84% diversion rate with waste broken out by
+  stream, plus a documented, trending food-waste reduction (2.8% → 1.8% since 2020) —
+  exactly the specificity EcoVadis rewards most.</li>
+<li><strong>Employee Health &amp; Safety</strong>: a real, benchmarked TRIR figure beating the industry
+  average — one of the strongest single data points in the whole assessment.</li>
+<li><strong>Customer Health &amp; Safety</strong>: current, named, scope-specific certifications (SQF
+  Level 3, HACCP) are the strongest evidence type this assessment accepts.</li>
+<li><strong>Transparency pattern overall</strong>: the filled response discloses the warehouse
+  living-wage gap and the management-level DEI gap plainly rather than only citing the
+  flattering aggregate figures — this is the right instinct for a real submission, since
+  EcoVadis' 360° Watch independently checks public sources and an unprompted, honest
+  disclosure reads very differently to a reviewer than being caught omitting it.</li>
+</ul>
+</main>
+<footer>Climate Disclosure Practice Project &middot; Southern Provisions Distribution Co. (simulated) &middot; practice estimates, not official scores or legal advice</footer>
+</body>
+</html>

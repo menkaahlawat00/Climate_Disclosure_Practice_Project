@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDP — Score Estimate & Gap Analysis</title>
+<style>
+:root {
+  --bg: #fbfaf8;
+  --surface: #ffffff;
+  --text: #1f2421;
+  --text-secondary: #5b625d;
+  --border: #e2e0da;
+  --accent: #2f6f4f;
+  --accent-soft: #eaf3ee;
+  --gap-bg: #fdf3ee;
+  --gap-text: #9a4a2e;
+  --code-bg: #f1efe9;
+  --radius: 10px;
+  --maxw: 880px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15181a;
+    --surface: #1d2124;
+    --text: #e9ece9;
+    --text-secondary: #a3aaa4;
+    --border: #2d3235;
+    --accent: #6fbf94;
+    --accent-soft: #1d2a23;
+    --gap-bg: #2b211c;
+    --gap-text: #e0916e;
+    --code-bg: #23272a;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+}
+.topbar {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  padding: 0.9rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.topbar nav {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  font-size: 0.82rem;
+}
+.topbar a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.topbar a:hover { color: var(--accent); text-decoration: underline; }
+.topbar a.current { color: var(--accent); font-weight: 600; }
+main {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 5rem;
+}
+h1 {
+  font-size: 1.7rem;
+  margin: 0 0 0.3rem;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 1.25rem;
+  margin: 2.2rem 0 0.8rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border);
+  letter-spacing: -0.005em;
+}
+h2:first-of-type { border-top: none; padding-top: 0; }
+h3 {
+  font-size: 1.04rem;
+  margin: 1.6rem 0 0.6rem;
+  color: var(--accent);
+}
+p { margin: 0.7rem 0; }
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2rem 0;
+}
+blockquote {
+  margin: 1rem 0;
+  padding: 0.7rem 1rem;
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  color: var(--text-secondary);
+  font-size: 0.93rem;
+}
+blockquote p { margin: 0.3rem 0; }
+code {
+  background: var(--code-bg);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.88em;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.1rem 0;
+  font-size: 0.89rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+th, td {
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th {
+  background: var(--accent-soft);
+  font-weight: 600;
+  color: var(--accent);
+}
+tr:last-child td { border-bottom: none; }
+ul, ol { padding-left: 1.4rem; }
+li { margin: 0.3rem 0; }
+strong { font-weight: 650; }
+em { color: var(--text-secondary); }
+::selection { background: var(--accent-soft); }
+.meta {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+.gap-tag {
+  display: inline-block;
+  background: var(--gap-bg);
+  color: var(--gap-text);
+  border-radius: 4px;
+  padding: 0 0.3rem;
+  font-weight: 700;
+  font-size: 0.85em;
+}
+footer {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 1.5rem 3rem;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+</style>
+</head>
+<body>
+<div class="topbar"><nav><a href="index.html" class="">Index</a>
+<a href="cdp_questionnaire_blank_and_guide.html" class="">CDP — Blank Questionnaire & Guide</a>
+<a href="cdp_filled_response.html" class="">CDP — Filled Response</a>
+<a href="cdp_score_estimate.html" class="current">CDP — Score Estimate & Gap Analysis</a>
+<a href="ecovadis_questionnaire_blank_and_guide.html" class="">EcoVadis — Blank Questionnaire & Guide</a>
+<a href="ecovadis_filled_response.html" class="">EcoVadis — Filled Response</a>
+<a href="ecovadis_score_estimate.html" class="">EcoVadis — Score Estimate & Gap Analysis</a>
+<a href="ca_climate_applicability_memo.html" class="">CA Climate Laws — Applicability Memo</a>
+<a href="sb253_blank_and_guide.html" class="">SB 253 — Blank Disclosure & Guide</a>
+<a href="sb253_filled_response.html" class="">SB 253 — Filled Disclosure</a>
+<a href="sb253_compliance_readiness.html" class="">SB 253 — Compliance Readiness</a>
+<a href="sb261_blank_and_guide.html" class="">SB 261 — Blank Report & Guide</a>
+<a href="sb261_filled_response.html" class="">SB 261 — Filled Report</a>
+<a href="sb261_compliance_readiness.html" class="">SB 261 — Compliance Readiness</a></nav></div>
+<main>
+<h1>CDP Climate Change — Score Estimate &amp; Gap Analysis</h1>
+<p><strong>Basis:</strong> The filled response in <code>cdp_filled_response.md</code>, scored against the four
+sequential bands described in <code>../frameworks/cdp_structure.md</code>.</p>
+<blockquote>
+<p><strong>This is a directional practice estimate, not an official CDP score.</strong> Real CDP
+scoring is done by CDP's analysts against the live questionnaire's exact scoring
+criteria, which aren't fully public. Useful context: Southern Provisions' own company
+profile states it <strong>actually scored a B on its real 2024 CDP Climate response</strong> — this
+estimate is checked against that anchor point below.</p>
+</blockquote>
+<h2>Band-by-Band Assessment</h2>
+<table>
+<thead>
+<tr>
+<th>Band</th>
+<th>Letter</th>
+<th>Cleared?</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Disclosure</strong></td>
+<td>D/D-</td>
+<td>✅ Clears cleanly</td>
+<td>Scope 1, Scope 2 (both methods), and Scope 3 are reported with a coherent, consistent organizational boundary across all modules. All 15 Scope 3 categories are accounted for — 7 quantified, 8 explicitly marked not-applicable or not-yet-screened with a reason. Energy by source and targets are both stated. No contradictions between modules.</td>
+</tr>
+<tr>
+<td><strong>Awareness</strong></td>
+<td>C/C-</td>
+<td>⚠️ Partial — low C-</td>
+<td>Specific, plausible climate risks and opportunities are identified (cold-chain/refrigeration heat exposure; diesel fleet transition risk; fleet electrification and refrigerant-conversion opportunities) — this clears the baseline "did you evaluate your exposure" bar. But <strong>financial impact is not quantified for any risk or opportunity</strong>, and the risk-identification process itself is informal/undocumented (no named methodology, no confirmed integration into an enterprise risk register). These are the kind of specific gaps that keep a response at the low end of this band rather than the high end.</td>
+</tr>
+<tr>
+<td><strong>Management</strong></td>
+<td>B/B-</td>
+<td>⚠️ Partial — low B-</td>
+<td>Real, credible management action exists: two active targets with base year/target year/%, concrete capex-backed transition initiatives (fleet electrification pilot, refrigerant conversion), and documented value-chain engagement (Scope 3 supplier program, SmartWay partnership since 2018). This is more than most first-time responders show. But <strong>three material gaps cap it here rather than a full B</strong>: (1) no third-party verification/assurance of any emissions data, (2) no board-level governance mechanism for climate, (3) no progress reporting against either target (FY2025 figures exist, but no baseline-year comparison or trend was available to show movement toward the 2030 goals).</td>
+</tr>
+<tr>
+<td><strong>Leadership</strong></td>
+<td>A/A-</td>
+<td>❌ Does not clear</td>
+<td>Leadership-band markers are essential-criteria gates, and several are missing outright: no climate scenario analysis, no verified data, no board-level incentive structure, no single consolidated transition plan with capex/phase-out detail (the pieces exist but aren't assembled into one). A company doesn't partially clear Leadership — any one of these gaps is enough to hold the score at Management.</td>
+</tr>
+</tbody>
+</table>
+<h2>Estimated Overall Score: <strong>B- to B</strong></h2>
+<p>This lands at or just below the company's own stated actual 2024 score of <strong>B</strong> —
+consistent, and a useful sanity check that the gap analysis above is tracking real
+scoring behavior rather than drifting toward an unrealistically optimistic or pessimistic
+estimate. It also explains <em>why</em> the company is plateaued at B rather than progressing:
+the same three gaps (verification, governance, scenario analysis) are almost certainly
+what's held the real score flat year over year, not a lack of underlying climate action.</p>
+<h2>Prioritized Gaps — What Would Actually Move the Score</h2>
+<p>In rough order of estimated score impact per effort required:</p>
+<ol>
+<li><strong>Get third-party verification on Scope 1 + Scope 2 data.</strong> This is the single
+   highest-leverage, most achievable move — it's a procurement/cost decision, not a new
+   program, and verification is weighted heavily across both the Management and
+   Leadership bands.</li>
+<li><strong>Establish a named board-level climate oversight mechanism</strong> (a committee, or an
+   existing committee's charter explicitly expanded to cover climate) and report on it.
+   Currently governance stops at the Director of Sustainability → CFO line — one level
+   below what Leadership-band scoring expects.</li>
+<li><strong>Report year-over-year progress against both stated targets</strong>, even if the number
+   shows an increase — CDP penalizes silence on progress far more than it penalizes a
+   missed target. This requires nothing new to be built, just a baseline-year (2020)
+   figure to be pulled and compared.</li>
+<li><strong>Quantify financial impact for at least one risk and one opportunity</strong> — doesn't
+   need to be precise; a reasoned estimate with stated assumptions scores meaningfully
+   better than "not quantified."</li>
+<li><strong>Consolidate the existing transition initiatives into one named transition plan
+   document</strong> (fleet electrification + refrigerant conversion + Scope 3 supplier
+   engagement already exist — this is a packaging/documentation exercise, not new work).</li>
+<li><strong>Scenario analysis</strong> is the most resource-intensive item here and the correct one to
+   sequence last — it's a genuine Leadership-band differentiator, not a quick win, and
+   the four items above should be fixed first since they're cheaper and some are
+   plausibly blocking Management-band credit on their own.</li>
+</ol>
+<h2>What's Already a Genuine Strength (don't let the gap list overshadow this)</h2>
+<ul>
+<li>Full 15-category Scope 3 screening with transparent "not applicable" / "not yet
+  screened" reasoning — many companies hide this gap instead of disclosing it, and CDP
+  rewards the transparency.</li>
+<li>Two real, dated, capex-backed transition initiatives already under way, not just
+  stated intentions.</li>
+<li>A dedicated sustainability function with five years of GHG inventory history and
+  CDP-response experience since 2022 — the "awareness" foundation is solid even where
+  the band label above reads as a partial clear.</li>
+</ul>
+</main>
+<footer>Climate Disclosure Practice Project &middot; Southern Provisions Distribution Co. (simulated) &middot; practice estimates, not official scores or legal advice</footer>
+</body>
+</html>

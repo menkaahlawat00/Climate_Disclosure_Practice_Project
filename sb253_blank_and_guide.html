@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SB 253 — Blank Disclosure & Guide</title>
+<style>
+:root {
+  --bg: #fbfaf8;
+  --surface: #ffffff;
+  --text: #1f2421;
+  --text-secondary: #5b625d;
+  --border: #e2e0da;
+  --accent: #2f6f4f;
+  --accent-soft: #eaf3ee;
+  --gap-bg: #fdf3ee;
+  --gap-text: #9a4a2e;
+  --code-bg: #f1efe9;
+  --radius: 10px;
+  --maxw: 880px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15181a;
+    --surface: #1d2124;
+    --text: #e9ece9;
+    --text-secondary: #a3aaa4;
+    --border: #2d3235;
+    --accent: #6fbf94;
+    --accent-soft: #1d2a23;
+    --gap-bg: #2b211c;
+    --gap-text: #e0916e;
+    --code-bg: #23272a;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+}
+.topbar {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  padding: 0.9rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.topbar nav {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  font-size: 0.82rem;
+}
+.topbar a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.topbar a:hover { color: var(--accent); text-decoration: underline; }
+.topbar a.current { color: var(--accent); font-weight: 600; }
+main {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 5rem;
+}
+h1 {
+  font-size: 1.7rem;
+  margin: 0 0 0.3rem;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 1.25rem;
+  margin: 2.2rem 0 0.8rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border);
+  letter-spacing: -0.005em;
+}
+h2:first-of-type { border-top: none; padding-top: 0; }
+h3 {
+  font-size: 1.04rem;
+  margin: 1.6rem 0 0.6rem;
+  color: var(--accent);
+}
+p { margin: 0.7rem 0; }
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2rem 0;
+}
+blockquote {
+  margin: 1rem 0;
+  padding: 0.7rem 1rem;
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  color: var(--text-secondary);
+  font-size: 0.93rem;
+}
+blockquote p { margin: 0.3rem 0; }
+code {
+  background: var(--code-bg);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.88em;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.1rem 0;
+  font-size: 0.89rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+th, td {
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th {
+  background: var(--accent-soft);
+  font-weight: 600;
+  color: var(--accent);
+}
+tr:last-child td { border-bottom: none; }
+ul, ol { padding-left: 1.4rem; }
+li { margin: 0.3rem 0; }
+strong { font-weight: 650; }
+em { color: var(--text-secondary); }
+::selection { background: var(--accent-soft); }
+.meta {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+.gap-tag {
+  display: inline-block;
+  background: var(--gap-bg);
+  color: var(--gap-text);
+  border-radius: 4px;
+  padding: 0 0.3rem;
+  font-weight: 700;
+  font-size: 0.85em;
+}
+footer {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 1.5rem 3rem;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+</style>
+</head>
+<body>
+<div class="topbar"><nav><a href="index.html" class="">Index</a>
+<a href="cdp_questionnaire_blank_and_guide.html" class="">CDP — Blank Questionnaire & Guide</a>
+<a href="cdp_filled_response.html" class="">CDP — Filled Response</a>
+<a href="cdp_score_estimate.html" class="">CDP — Score Estimate & Gap Analysis</a>
+<a href="ecovadis_questionnaire_blank_and_guide.html" class="">EcoVadis — Blank Questionnaire & Guide</a>
+<a href="ecovadis_filled_response.html" class="">EcoVadis — Filled Response</a>
+<a href="ecovadis_score_estimate.html" class="">EcoVadis — Score Estimate & Gap Analysis</a>
+<a href="ca_climate_applicability_memo.html" class="">CA Climate Laws — Applicability Memo</a>
+<a href="sb253_blank_and_guide.html" class="current">SB 253 — Blank Disclosure & Guide</a>
+<a href="sb253_filled_response.html" class="">SB 253 — Filled Disclosure</a>
+<a href="sb253_compliance_readiness.html" class="">SB 253 — Compliance Readiness</a>
+<a href="sb261_blank_and_guide.html" class="">SB 261 — Blank Report & Guide</a>
+<a href="sb261_filled_response.html" class="">SB 261 — Filled Report</a>
+<a href="sb261_compliance_readiness.html" class="">SB 261 — Compliance Readiness</a></nav></div>
+<main>
+<h1>SB 253 Climate Corporate Data Accountability Act — Practice Disclosure (Blank + Guide)</h1>
+<blockquote>
+<p><strong>Scope note:</strong> Scoped to Scope 1 and Scope 2 only — the portion of SB 253 currently
+enforceable (see <code>../frameworks/sb253_sb261_structure.md</code>, Section 4). Scope 3 is
+skipped: it's both statutorily not-yet-in-force and currently enjoined pending
+litigation. This is a reconstructed practice template based on CARB's publicly
+documented reporting content requirements, not a copy of CARB's own intake-platform
+form.</p>
+</blockquote>
+<p>Unlike CDP, SB 253 isn't a scored narrative questionnaire — it's closer to a structured
+regulatory filing. Each item below states what must be disclosed and why it matters
+legally, not just analytically.</p>
+<hr />
+<h2>A. Entity &amp; Applicability Information</h2>
+<p><strong>A.1</strong> Legal entity name, state of formation, and headquarters location.
+<em>— Guidance: State of formation is irrelevant to applicability (a Delaware or Nevada
+entity is covered the same as a California one) — don't let a reporting team assume
+out-of-state incorporation is a defense.</em></p>
+<p><strong>A.2</strong> Confirm basis for applicability: total annual revenue (most recent two fiscal
+years, report the lesser), and the specific California nexus basis claimed (domicile,
+sales threshold, or property/payroll threshold).
+<em>— Guidance: This is the section that should point back to a documented applicability
+analysis — see <code>ca_climate_applicability_memo.md</code> — rather than being answered from
+scratch at filing time.</em></p>
+<p><strong>A.3</strong> Reporting fiscal year covered by this disclosure.</p>
+<h2>B. Organizational Boundary</h2>
+<p><strong>B.1</strong> Consolidation approach used (operational control, financial control, or equity
+share) and the entities/facilities included.
+<em>— Guidance: Should match whatever boundary the company already uses for any existing
+GHG inventory (e.g., a prior CDP response) — a mismatched boundary between SB 253 and a
+company's other disclosures is an easy, avoidable red flag.</em></p>
+<h2>C. Scope 1 Emissions</h2>
+<p><strong>C.1</strong> Gross Scope 1 emissions (metric tons CO2e) for the reporting fiscal year, by
+source category (stationary combustion, mobile combustion, fugitive emissions, process
+emissions, as applicable).</p>
+<h2>D. Scope 2 Emissions</h2>
+<p><strong>D.1</strong> Gross Scope 2 emissions (metric tons CO2e), both location-based and
+market-based methods.
+<em>— Guidance: If market-based differs from location-based, disclose what instruments
+(RECs, PPAs, green tariffs) drove the difference. If they're equal, state plainly that
+no such instruments were purchased.</em></p>
+<h2>E. Methodology &amp; Standard</h2>
+<p><strong>E.1</strong> GHG accounting standard/protocol used to calculate the above (e.g., GHG
+Protocol Corporate Standard).</p>
+<p><strong>E.2</strong> Emission factor sources used, by category.</p>
+<h2>F. Assurance</h2>
+<p><strong>F.1</strong> Has this submission been through a third-party assurance engagement? If yes:
+assurance level (limited/reasonable), standard used (e.g., ISO 14064-3:2019, AA1000AS
+v3, ISSA 5000), and assurance provider.
+<em>— Guidance: Not required for the first reporting year (2026), but required starting
+with reports filed in 2027 — a "no" here in the first year is expected and not a defect;
+a "no" in 2027+ is a compliance gap with real penalty exposure.</em></p>
+<h2>G. Submission &amp; Publication</h2>
+<p><strong>G.1</strong> Confirm the submission has been reviewed for confidential/sensitive information
+before upload — the CARB intake platform has no redaction mechanism, and whatever is
+submitted becomes public as filed.</p>
+<p><strong>G.2</strong> Submission channel used (CARB Voluntary Reporting Intake Platform, or another
+accepted format/mechanism — e.g., an existing CDP response covering the same figures).</p>
+<hr />
+<p><em>End of practice template. Scope 3 fields are intentionally omitted — see the
+applicability memo and framework doc for why.</em></p>
+</main>
+<footer>Climate Disclosure Practice Project &middot; Southern Provisions Distribution Co. (simulated) &middot; practice estimates, not official scores or legal advice</footer>
+</body>
+</html>

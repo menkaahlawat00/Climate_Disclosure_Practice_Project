@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDP — Filled Response</title>
+<style>
+:root {
+  --bg: #fbfaf8;
+  --surface: #ffffff;
+  --text: #1f2421;
+  --text-secondary: #5b625d;
+  --border: #e2e0da;
+  --accent: #2f6f4f;
+  --accent-soft: #eaf3ee;
+  --gap-bg: #fdf3ee;
+  --gap-text: #9a4a2e;
+  --code-bg: #f1efe9;
+  --radius: 10px;
+  --maxw: 880px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15181a;
+    --surface: #1d2124;
+    --text: #e9ece9;
+    --text-secondary: #a3aaa4;
+    --border: #2d3235;
+    --accent: #6fbf94;
+    --accent-soft: #1d2a23;
+    --gap-bg: #2b211c;
+    --gap-text: #e0916e;
+    --code-bg: #23272a;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+}
+.topbar {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  padding: 0.9rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.topbar nav {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  font-size: 0.82rem;
+}
+.topbar a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.topbar a:hover { color: var(--accent); text-decoration: underline; }
+.topbar a.current { color: var(--accent); font-weight: 600; }
+main {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 5rem;
+}
+h1 {
+  font-size: 1.7rem;
+  margin: 0 0 0.3rem;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 1.25rem;
+  margin: 2.2rem 0 0.8rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border);
+  letter-spacing: -0.005em;
+}
+h2:first-of-type { border-top: none; padding-top: 0; }
+h3 {
+  font-size: 1.04rem;
+  margin: 1.6rem 0 0.6rem;
+  color: var(--accent);
+}
+p { margin: 0.7rem 0; }
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2rem 0;
+}
+blockquote {
+  margin: 1rem 0;
+  padding: 0.7rem 1rem;
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  color: var(--text-secondary);
+  font-size: 0.93rem;
+}
+blockquote p { margin: 0.3rem 0; }
+code {
+  background: var(--code-bg);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.88em;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.1rem 0;
+  font-size: 0.89rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+th, td {
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th {
+  background: var(--accent-soft);
+  font-weight: 600;
+  color: var(--accent);
+}
+tr:last-child td { border-bottom: none; }
+ul, ol { padding-left: 1.4rem; }
+li { margin: 0.3rem 0; }
+strong { font-weight: 650; }
+em { color: var(--text-secondary); }
+::selection { background: var(--accent-soft); }
+.meta {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+.gap-tag {
+  display: inline-block;
+  background: var(--gap-bg);
+  color: var(--gap-text);
+  border-radius: 4px;
+  padding: 0 0.3rem;
+  font-weight: 700;
+  font-size: 0.85em;
+}
+footer {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 1.5rem 3rem;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+</style>
+</head>
+<body>
+<div class="topbar"><nav><a href="index.html" class="">Index</a>
+<a href="cdp_questionnaire_blank_and_guide.html" class="">CDP — Blank Questionnaire & Guide</a>
+<a href="cdp_filled_response.html" class="current">CDP — Filled Response</a>
+<a href="cdp_score_estimate.html" class="">CDP — Score Estimate & Gap Analysis</a>
+<a href="ecovadis_questionnaire_blank_and_guide.html" class="">EcoVadis — Blank Questionnaire & Guide</a>
+<a href="ecovadis_filled_response.html" class="">EcoVadis — Filled Response</a>
+<a href="ecovadis_score_estimate.html" class="">EcoVadis — Score Estimate & Gap Analysis</a>
+<a href="ca_climate_applicability_memo.html" class="">CA Climate Laws — Applicability Memo</a>
+<a href="sb253_blank_and_guide.html" class="">SB 253 — Blank Disclosure & Guide</a>
+<a href="sb253_filled_response.html" class="">SB 253 — Filled Disclosure</a>
+<a href="sb253_compliance_readiness.html" class="">SB 253 — Compliance Readiness</a>
+<a href="sb261_blank_and_guide.html" class="">SB 261 — Blank Report & Guide</a>
+<a href="sb261_filled_response.html" class="">SB 261 — Filled Report</a>
+<a href="sb261_compliance_readiness.html" class="">SB 261 — Compliance Readiness</a></nav></div>
+<main>
+<h1>CDP Climate Change Questionnaire — Filled Response</h1>
+<p><strong>Respondent:</strong> Southern Provisions Distribution Co. | <strong>Reporting year:</strong> FY2025 (Jan 1 –
+Dec 31, 2025) | <strong>Prepared by:</strong> [Consultant/Analyst Name] | <strong>Status:</strong> DRAFT practice
+response</p>
+<blockquote>
+<p>Answers below are built only from facts in <code>../data/southern_provisions_profile.md</code>.
+Where that profile doesn't contain the information CDP asks for, the answer says so
+explicitly and is flagged as a <span class="gap-tag">GAP</span> — this is intentional: a real first-time CDP
+response from a company at this maturity level looks exactly like this, with some
+fully-answered sections and some honest blanks.</p>
+</blockquote>
+<hr />
+<h2>Module 1 — Introduction</h2>
+<p><strong>1.1 Reporting year and boundary:</strong> FY2025 (calendar year, Jan–Dec 2025). Boundary
+includes all entities and facilities under Southern Provisions Distribution Co.'s direct
+operation: three distribution centers (DC1 Atlanta, DC2 Nashville, DC3 Charlotte) and one
+corporate office (Atlanta). No subsidiaries, joint ventures, or franchise operations
+exist to include or exclude.</p>
+<p><strong>1.2 Organization description:</strong> Southern Provisions Distribution Co. is a full-line
+food &amp; beverage wholesale distributor (fresh produce, dairy, protein, frozen, dry
+grocery, beverages) serving restaurants, hotels, hospitals, and institutional buyers
+across the Southeast U.S. Founded 1994, headquartered in Atlanta, GA. 850 employees
+(380 warehouse/cold storage, 260 drivers, 120 corporate, 90 sales). FY2025 revenue
+USD $1.2B. Operates a company-owned multi-temperature fleet of 267 vehicles (180
+refrigerated tractor-trailers, 65 refrigerated straight trucks, 22 dry cargo vans) plus
+warehouse material-handling equipment. Certified SQF Level 3 (all DCs), HACCP, and
+DOT/FMCSA compliant.</p>
+<h2>Module 2 — Identification, Assessment &amp; Management of Risks and Opportunities</h2>
+<p><strong>2.1 Process:</strong> Climate-related risk identification sits with the 6-person
+Sustainability team (Director of Sustainability + 5 analysts/coordinators), reporting to
+the CFO. <span class="gap-tag">GAP:</span> the available data does not specify a named, formal risk-assessment
+methodology (e.g., a TCFD-aligned scenario process) or confirm integration into an
+enterprise-wide risk register — the company is described as "familiar with... TCFD" but
+no process detail beyond that is documented. This should be answered honestly as
+informal/undocumented rather than implying a mature process that isn't evidenced.</p>
+<h2>Module 3 — Disclosure of Risks and Opportunities</h2>
+<p><strong>3.1 Most significant risk:</strong>
+- <strong>Type:</strong> Physical — acute and chronic. <strong>Time horizon:</strong> Short to medium term
+  (ongoing/1–5 years). <strong>Description:</strong> Distribution centers run ~70% cold storage
+  (refrigerated/frozen); electricity demand already spikes seasonally due to ambient
+  heat load on refrigeration systems. Increasing frequency/severity of extreme heat
+  events raises refrigeration energy demand and cold-chain failure risk, with direct
+  food-spoilage and customer-service consequences for a perishables distributor.
+  <strong>Financial impact:</strong> Not quantified in available data — <span class="gap-tag">GAP</span>; a real response
+  would estimate incremental energy cost and spoilage-related loss under a given
+  warming scenario.
+- <strong>Secondary risk — Transition/market:</strong> Fuel price volatility and potential future
+  carbon pricing exposure on a diesel-dependent fleet (1,945,000 gallons of diesel
+  consumed in FY2025 across tractor-trailers and straight trucks). <strong>Time horizon:</strong>
+  Medium term. <strong>Financial impact:</strong> Not quantified — <span class="gap-tag">GAP</span>.</p>
+<p><strong>3.2 Most significant opportunity:</strong> Fleet electrification reduces long-run exposure to
+diesel price volatility and future carbon costs; 12 electric refrigerated straight
+trucks (BrightDrop / Freightliner eCascadia) are already on order for Atlanta-metro
+last-mile routes. Secondary opportunity: natural refrigerant conversion (R-448A
+replacing R-404A, piloted at DC3 Charlotte) reduces both fugitive-emissions exposure and
+regulatory risk as higher-GWP refrigerants face tightening restrictions. Financial
+impact not quantified in available data — <span class="gap-tag">GAP</span>.</p>
+<h2>Module 4 — Governance</h2>
+<p><strong>4.1 Board-level oversight:</strong> <span class="gap-tag">GAP</span> — no board committee or named director with
+explicit climate responsibility is documented in available data. Should be reported as
+"not currently established," not implied.</p>
+<p><strong>4.2 Management-level responsibility:</strong> Yes. A Director of Sustainability leads a
+6-person team (the Director plus 5 analysts/coordinators) with a direct reporting line
+to the Chief Financial Officer — climate and broader ESG matters sit under finance
+leadership rather than operations or legal.</p>
+<p><strong>4.3 Incentives:</strong> <span class="gap-tag">GAP</span> — not disclosed in available data. Should not be inferred
+either way; report as "not currently disclosed" rather than assuming none exist.</p>
+<h2>Module 5 — Business Strategy</h2>
+<p><strong>5.1 Influence on strategy/financial planning:</strong> Yes, concretely in capital allocation:
+(a) 12 electric refrigerated straight trucks ordered for the Atlanta-metro fleet
+electrification pilot; (b) natural refrigerant conversion pilot under way at DC3
+Charlotte, with remaining DCs scheduled for conversion through 2027 pending a
+cost-benefit analysis. Both represent actual committed or evaluated capex decisions
+shaped by climate/regulatory considerations, not stated intentions alone.</p>
+<p><strong>5.2 Scenario analysis:</strong> No. <span class="gap-tag">GAP</span> — not reported in available data; should be
+answered as "not currently conducted," which is a realistic answer at this company's
+maturity stage.</p>
+<p><strong>5.3 Transition plan:</strong> No single, formally named transition plan document exists in
+available data. Several transition elements are in motion and could be presented as
+components of one in a future cycle: fleet electrification pilot, refrigerant
+conversion pilot with a defined 2027 full-rollout target (pending cost-benefit
+analysis), and a Scope 3 supplier engagement program. These are not yet consolidated
+into a single plan with capex figures, phase-out dates, or board sign-off — <span class="gap-tag">GAP</span>,
+and a realistic one to name explicitly as a next step.</p>
+<h2>Module 6 — Environmental Performance: Consolidation Approach</h2>
+<p><strong>6.1 Consolidation approach and base year:</strong> Operational control — the company owns and
+directly operates all three distribution centers, the corporate office, and the fleet
+(no joint ventures, franchises, or leased assets outside operational control are
+identified in the data). Base year: 2020, the year Scope 1 and Scope 2 emissions
+inventorying began, and the base year against which the published 30% Scope 1+2
+reduction target by 2030 is set.</p>
+<h2>Module 7 — Climate Change</h2>
+<h3>7A. Targets and Performance</h3>
+<p><strong>7A.1 Emissions reduction target(s):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Type</th>
+<th>Scope</th>
+<th>Base year</th>
+<th>Target year</th>
+<th>Reduction</th>
+<th>Progress</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Operational emissions</td>
+<td>Absolute</td>
+<td>Scope 1+2</td>
+<td>2020</td>
+<td>2030</td>
+<td>30%</td>
+<td><span class="gap-tag">GAP</span> — 2020 baseline-year emissions figure and current % progress against it are not included in available data; only the FY2025 absolute figures are known.</td>
+</tr>
+<tr>
+<td>Value-chain emissions</td>
+<td>Intensity</td>
+<td>Scope 3</td>
+<td>2020</td>
+<td>2030</td>
+<td>15% intensity (per $M revenue)</td>
+<td><span class="gap-tag">GAP</span> — same limitation as above.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>7A.2 Net-zero commitment:</strong> No net-zero commitment is reported in available data.</p>
+<h3>7B. Emissions Methodology</h3>
+<p><strong>7B.1 Standard and verification:</strong> GHG Protocol Corporate Accounting and Reporting
+Standard (the company is explicitly described as familiar with the GHG Protocol).
+Emission factors used: EPA eGRID 2022 (electricity), EPA Mandatory Reporting Rule
+(natural gas), EPA GHG Emission Factors Hub 2024 (mobile fuels), IPCC AR5 (refrigerant
+GWPs), USEEIO v2.0 (Scope 3 Cat. 1 spend-based), EPA SmartWay (freight), DEFRA 2024
+(business travel), EPA WARM v16 (waste). <strong>Verification: GAP</strong> — no third-party
+verification or assurance of any scope is reported in the available data. This is a
+material weakness to flag plainly rather than imply partial assurance exists.</p>
+<h3>7C. Emissions Data — Scope 1 and Scope 2</h3>
+<p><strong>7C.1 Scope 1 (gross global):</strong> 22,692 tCO2e
+- Stationary combustion (natural gas): 620 tCO2e
+- Mobile combustion (fleet diesel, gasoline, propane): 20,642 tCO2e
+- Fugitive emissions (refrigerant leakage): 1,430 tCO2e</p>
+<p><strong>7C.2 Scope 2 (gross global):</strong>
+- Location-based: 11,506 tCO2e
+- Market-based: 11,506 tCO2e (equal to location-based — <strong>no renewable energy
+  certificates, green tariffs, or PPAs were purchased in FY2025</strong>; this is stated
+  explicitly rather than left ambiguous, per CDP's expectation)</p>
+<h3>7D. Emissions Data — Scope 3 (by GHG Protocol category)</h3>
+<table>
+<thead>
+<tr>
+<th>Cat.</th>
+<th>Category</th>
+<th>Status</th>
+<th>tCO2e</th>
+<th>Methodology</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Purchased goods &amp; services</td>
+<td>Quantified</td>
+<td>142,000</td>
+<td>Hybrid: spend-based (USEEIO v2.0) for food products; activity-based for packaging/supplies</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Capital goods</td>
+<td>Not yet screened</td>
+<td>—</td>
+<td>Planned for next cycle</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Fuel- and energy-related activities</td>
+<td>Quantified</td>
+<td>6,800</td>
+<td>EPA well-to-tank factors on Scope 1+2 volumes</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Upstream transportation &amp; distribution</td>
+<td>Quantified</td>
+<td>8,400</td>
+<td>Distance-based; EPA SmartWay carrier data</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Waste generated in operations</td>
+<td>Quantified</td>
+<td>1,200</td>
+<td>EPA WARM v16</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Business travel</td>
+<td>Quantified</td>
+<td>480</td>
+<td>Distance-based; DEFRA 2024</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Employee commuting</td>
+<td>Quantified</td>
+<td>3,800</td>
+<td>Survey-based (2024, 72% response rate)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Upstream leased assets</td>
+<td>Not applicable</td>
+<td>—</td>
+<td>No upstream leased facilities/equipment identified</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Downstream transportation &amp; distribution</td>
+<td>Quantified</td>
+<td>2,100</td>
+<td>Distance-based; delivery address × avg. package weight</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Processing of sold products</td>
+<td>Not applicable</td>
+<td>—</td>
+<td>Distributor — no further processing by customers</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Use of sold products</td>
+<td>Not applicable</td>
+<td>—</td>
+<td>Consumable food/beverage goods — no use-phase energy</td>
+</tr>
+<tr>
+<td>12</td>
+<td>End-of-life treatment of sold products</td>
+<td>Not yet screened</td>
+<td>—</td>
+<td>Planned for next cycle</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Downstream leased assets</td>
+<td>Not applicable</td>
+<td>—</td>
+<td>None identified</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Franchises</td>
+<td>Not applicable</td>
+<td>—</td>
+<td>No franchise operations</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Investments</td>
+<td>Not applicable</td>
+<td>—</td>
+<td>No financial investment portfolio</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Total (quantified categories)</strong></td>
+<td></td>
+<td><strong>164,780</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Note on data quality (directly from source profile): Category 1 is ~86% of quantified
+Scope 3 — typical for food distributors, where embodied emissions in purchased food
+products dwarf operational emissions. The spend-based portion carries high uncertainty;
+supplier-specific data is the top priority identified for improving this further.</p>
+<h3>7E. Emissions Intensity &amp; Trend</h3>
+<p><strong>7E.1 Intensity:</strong> Scope 1+2 total = 34,198 tCO2e.
+- Per $M revenue: 34,198 ÷ $1,200M ≈ <strong>28.5 tCO2e / $M revenue</strong>
+- Per employee: 34,198 ÷ 850 ≈ <strong>40.2 tCO2e / employee</strong></p>
+<p><strong>Year-over-year change: GAP</strong> — available data provides only FY2025 figures; no prior
+-year (e.g., FY2024) Scope 1+2 total is included, so no genuine YoY trend or explanation
+for it can be reported this cycle. A real second-year response would need FY2024 figures
+specifically to answer this sub-question credibly.</p>
+<h3>7F. Energy</h3>
+<p><strong>7F.1 Total energy consumption by source</strong> (fuel volumes converted to energy content
+using standard EIA average heat-content factors — an estimate layered onto the source
+data, not part of the original inventory, and should be labeled as such in a real
+submission):</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Quantity</th>
+<th>Converted energy</th>
+<th>Renewable?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purchased electricity</td>
+<td>30,342 MWh</td>
+<td>30,342 MWh</td>
+<td>No — grid average (eGRID), no RECs/PPAs purchased</td>
+</tr>
+<tr>
+<td>Natural gas (stationary)</td>
+<td>117,000 therms</td>
+<td>≈ 3,428 MWh</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Diesel (fleet)</td>
+<td>1,945,000 gal</td>
+<td>≈ 79,162 MWh (at ~40.7 kWh/gal)</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Gasoline (fleet)</td>
+<td>69,000 gal</td>
+<td>≈ 2,325 MWh (at ~33.7 kWh/gal)</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Propane (forklifts)</td>
+<td>31,200 gal LPG</td>
+<td>≈ 852 MWh (at ~27.3 kWh/gal)</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td><strong>≈ 116,109 MWh</strong></td>
+<td><strong>0% renewable</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>7G. Carbon Pricing</h2>
+<p><strong>7G.1:</strong> No internal price on carbon is used in business decision-making, per
+available data. The company's operating geography (distribution centers in Georgia,
+Tennessee, and North Carolina) is not currently subject to a mandatory carbon
+pricing/ETS scheme, so there is no external carbon pricing exposure to report either.</p>
+<h2>7H. Engagement</h2>
+<p><strong>7H.1 Value chain engagement:</strong> Yes. (a) A Scope 3 supplier engagement program is
+listed as a current sustainability focus area. (b) The company has been a SmartWay
+Transport Partner since 2018, engaging its carrier/freight value chain on transport
+efficiency and emissions data quality (SmartWay carrier data is also the methodology
+source for the Category 4 Scope 3 figure above).</p>
+<p><strong>7H.2 Policy engagement:</strong> No climate policy engagement (trade association positions or
+direct advocacy) is reported in available data.</p>
+<hr />
+<p><em>End of filled response. See <code>cdp_score_estimate.md</code> for the resulting band/letter-grade
+estimate and the specific gaps driving it.</em></p>
+</main>
+<footer>Climate Disclosure Practice Project &middot; Southern Provisions Distribution Co. (simulated) &middot; practice estimates, not official scores or legal advice</footer>
+</body>
+</html>

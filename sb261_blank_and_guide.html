@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SB 261 — Blank Report & Guide</title>
+<style>
+:root {
+  --bg: #fbfaf8;
+  --surface: #ffffff;
+  --text: #1f2421;
+  --text-secondary: #5b625d;
+  --border: #e2e0da;
+  --accent: #2f6f4f;
+  --accent-soft: #eaf3ee;
+  --gap-bg: #fdf3ee;
+  --gap-text: #9a4a2e;
+  --code-bg: #f1efe9;
+  --radius: 10px;
+  --maxw: 880px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15181a;
+    --surface: #1d2124;
+    --text: #e9ece9;
+    --text-secondary: #a3aaa4;
+    --border: #2d3235;
+    --accent: #6fbf94;
+    --accent-soft: #1d2a23;
+    --gap-bg: #2b211c;
+    --gap-text: #e0916e;
+    --code-bg: #23272a;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+}
+.topbar {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  padding: 0.9rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.topbar nav {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  font-size: 0.82rem;
+}
+.topbar a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.topbar a:hover { color: var(--accent); text-decoration: underline; }
+.topbar a.current { color: var(--accent); font-weight: 600; }
+main {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 5rem;
+}
+h1 {
+  font-size: 1.7rem;
+  margin: 0 0 0.3rem;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 1.25rem;
+  margin: 2.2rem 0 0.8rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border);
+  letter-spacing: -0.005em;
+}
+h2:first-of-type { border-top: none; padding-top: 0; }
+h3 {
+  font-size: 1.04rem;
+  margin: 1.6rem 0 0.6rem;
+  color: var(--accent);
+}
+p { margin: 0.7rem 0; }
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2rem 0;
+}
+blockquote {
+  margin: 1rem 0;
+  padding: 0.7rem 1rem;
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  color: var(--text-secondary);
+  font-size: 0.93rem;
+}
+blockquote p { margin: 0.3rem 0; }
+code {
+  background: var(--code-bg);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.88em;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.1rem 0;
+  font-size: 0.89rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+th, td {
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th {
+  background: var(--accent-soft);
+  font-weight: 600;
+  color: var(--accent);
+}
+tr:last-child td { border-bottom: none; }
+ul, ol { padding-left: 1.4rem; }
+li { margin: 0.3rem 0; }
+strong { font-weight: 650; }
+em { color: var(--text-secondary); }
+::selection { background: var(--accent-soft); }
+.meta {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+.gap-tag {
+  display: inline-block;
+  background: var(--gap-bg);
+  color: var(--gap-text);
+  border-radius: 4px;
+  padding: 0 0.3rem;
+  font-weight: 700;
+  font-size: 0.85em;
+}
+footer {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 1.5rem 3rem;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+</style>
+</head>
+<body>
+<div class="topbar"><nav><a href="index.html" class="">Index</a>
+<a href="cdp_questionnaire_blank_and_guide.html" class="">CDP — Blank Questionnaire & Guide</a>
+<a href="cdp_filled_response.html" class="">CDP — Filled Response</a>
+<a href="cdp_score_estimate.html" class="">CDP — Score Estimate & Gap Analysis</a>
+<a href="ecovadis_questionnaire_blank_and_guide.html" class="">EcoVadis — Blank Questionnaire & Guide</a>
+<a href="ecovadis_filled_response.html" class="">EcoVadis — Filled Response</a>
+<a href="ecovadis_score_estimate.html" class="">EcoVadis — Score Estimate & Gap Analysis</a>
+<a href="ca_climate_applicability_memo.html" class="">CA Climate Laws — Applicability Memo</a>
+<a href="sb253_blank_and_guide.html" class="">SB 253 — Blank Disclosure & Guide</a>
+<a href="sb253_filled_response.html" class="">SB 253 — Filled Disclosure</a>
+<a href="sb253_compliance_readiness.html" class="">SB 253 — Compliance Readiness</a>
+<a href="sb261_blank_and_guide.html" class="current">SB 261 — Blank Report & Guide</a>
+<a href="sb261_filled_response.html" class="">SB 261 — Filled Report</a>
+<a href="sb261_compliance_readiness.html" class="">SB 261 — Compliance Readiness</a></nav></div>
+<main>
+<h1>SB 261 Climate-Related Financial Risk Act — Practice Report (Blank + Guide)</h1>
+<blockquote>
+<p><strong>Enforceability note:</strong> The Ninth Circuit enjoined SB 261 in its entirety on
+November 9, 2026 as likely unconstitutional, on top of CARB's own separate
+enforcement-pause advisory from December 1, 2025 (see
+<code>../frameworks/sb253_sb261_structure.md</code>, Section 4). <strong>This report is not currently
+legally required.</strong> It's built anyway because (a) the underlying litigation is
+ongoing and the requirement could be reinstated, and (b) TCFD-aligned climate risk
+reporting is increasingly a baseline investor/customer expectation independent of
+whether any specific state mandates it — the practice value holds regardless of
+enforceability.</p>
+</blockquote>
+<p>SB 261 requires a report "in accordance with the TCFD recommendations or an equivalent
+framework," organized around TCFD's four standard pillars. Posted publicly on the
+company's own website, with the URL submitted to CARB's docket.</p>
+<hr />
+<h2>Pillar 1 — Governance</h2>
+<p><strong>1.1</strong> Describe the board's oversight of climate-related risks and opportunities. Is
+there a specific committee or director responsible, and how often does climate come up
+at the board level?</p>
+<p><strong>1.2</strong> Describe management's role in assessing and managing climate-related risks and
+opportunities — specific roles/titles, and reporting lines to the board.
+<em>— Guidance: This pillar maps almost directly onto CDP Module 4 (Governance) — if a
+CDP response already exists, start from there rather than re-deriving this from
+scratch.</em></p>
+<h2>Pillar 2 — Strategy</h2>
+<p><strong>2.1</strong> Describe the climate-related risks and opportunities the organization has
+identified over the short, medium, and long term.</p>
+<p><strong>2.2</strong> Describe the impact of climate-related risks and opportunities on the
+organization's businesses, strategy, and financial planning.</p>
+<p><strong>2.3</strong> Describe the resilience of the organization's strategy, taking into
+consideration different climate-related scenarios, including a 2°C or lower scenario.
+<em>— Guidance: 2.1/2.2 map onto CDP Modules 3 and 5; 2.3 (scenario analysis) is the
+hardest sub-question in the whole report for most mid-size companies and the one most
+likely to be answered "not yet conducted" — that's an honest, acceptable answer, not a
+disqualifying one.</em></p>
+<h2>Pillar 3 — Risk Management</h2>
+<p><strong>3.1</strong> Describe the organization's processes for identifying and assessing
+climate-related risks.</p>
+<p><strong>3.2</strong> Describe the organization's processes for managing climate-related risks.</p>
+<p><strong>3.3</strong> Describe how processes for identifying, assessing, and managing climate-related
+risks are integrated into the organization's overall risk management.
+<em>— Guidance: Maps onto CDP Module 2. If that module's answer was thin (informal,
+undocumented process), say the same thing here rather than inflating it for a
+differently-named report — regulators and investors increasingly cross-reference a
+company's various disclosures against each other.</em></p>
+<h2>Pillar 4 — Metrics and Targets</h2>
+<p><strong>4.1</strong> Disclose the metrics used to assess climate-related risks and opportunities in
+line with its strategy and risk management process (e.g., emissions intensity, water
+usage in water-stressed areas, if relevant to the business).</p>
+<p><strong>4.2</strong> Disclose Scope 1, Scope 2, and, if appropriate, Scope 3 GHG emissions, and the
+related risks.</p>
+<p><strong>4.3</strong> Describe the targets used to manage climate-related risks and opportunities and
+performance against targets.
+<em>— Guidance: 4.2/4.3 should pull directly from existing emissions data and targets
+(SB 253 filing, CDP response) rather than being recalculated — these three disclosures
+describe the same underlying facts from different regulatory angles, not three
+different data sets.</em></p>
+<hr />
+<p><em>End of practice report. Four pillars, ten sub-questions — matches TCFD's standard
+structure, which is also the structure most equivalent frameworks (including the SEC's
+former proposed climate rule and the EU's CSRD) converge on, making this report
+genuinely reusable across more than just SB 261 if it's ever actually required.</em></p>
+</main>
+<footer>Climate Disclosure Practice Project &middot; Southern Provisions Distribution Co. (simulated) &middot; practice estimates, not official scores or legal advice</footer>
+</body>
+</html>

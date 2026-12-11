@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SB 253 — Compliance Readiness</title>
+<style>
+:root {
+  --bg: #fbfaf8;
+  --surface: #ffffff;
+  --text: #1f2421;
+  --text-secondary: #5b625d;
+  --border: #e2e0da;
+  --accent: #2f6f4f;
+  --accent-soft: #eaf3ee;
+  --gap-bg: #fdf3ee;
+  --gap-text: #9a4a2e;
+  --code-bg: #f1efe9;
+  --radius: 10px;
+  --maxw: 880px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15181a;
+    --surface: #1d2124;
+    --text: #e9ece9;
+    --text-secondary: #a3aaa4;
+    --border: #2d3235;
+    --accent: #6fbf94;
+    --accent-soft: #1d2a23;
+    --gap-bg: #2b211c;
+    --gap-text: #e0916e;
+    --code-bg: #23272a;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+}
+.topbar {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  padding: 0.9rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.topbar nav {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  font-size: 0.82rem;
+}
+.topbar a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.topbar a:hover { color: var(--accent); text-decoration: underline; }
+.topbar a.current { color: var(--accent); font-weight: 600; }
+main {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 5rem;
+}
+h1 {
+  font-size: 1.7rem;
+  margin: 0 0 0.3rem;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 1.25rem;
+  margin: 2.2rem 0 0.8rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border);
+  letter-spacing: -0.005em;
+}
+h2:first-of-type { border-top: none; padding-top: 0; }
+h3 {
+  font-size: 1.04rem;
+  margin: 1.6rem 0 0.6rem;
+  color: var(--accent);
+}
+p { margin: 0.7rem 0; }
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2rem 0;
+}
+blockquote {
+  margin: 1rem 0;
+  padding: 0.7rem 1rem;
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  color: var(--text-secondary);
+  font-size: 0.93rem;
+}
+blockquote p { margin: 0.3rem 0; }
+code {
+  background: var(--code-bg);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.88em;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.1rem 0;
+  font-size: 0.89rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+th, td {
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th {
+  background: var(--accent-soft);
+  font-weight: 600;
+  color: var(--accent);
+}
+tr:last-child td { border-bottom: none; }
+ul, ol { padding-left: 1.4rem; }
+li { margin: 0.3rem 0; }
+strong { font-weight: 650; }
+em { color: var(--text-secondary); }
+::selection { background: var(--accent-soft); }
+.meta {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+.gap-tag {
+  display: inline-block;
+  background: var(--gap-bg);
+  color: var(--gap-text);
+  border-radius: 4px;
+  padding: 0 0.3rem;
+  font-weight: 700;
+  font-size: 0.85em;
+}
+footer {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 1.5rem 3rem;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+</style>
+</head>
+<body>
+<div class="topbar"><nav><a href="index.html" class="">Index</a>
+<a href="cdp_questionnaire_blank_and_guide.html" class="">CDP — Blank Questionnaire & Guide</a>
+<a href="cdp_filled_response.html" class="">CDP — Filled Response</a>
+<a href="cdp_score_estimate.html" class="">CDP — Score Estimate & Gap Analysis</a>
+<a href="ecovadis_questionnaire_blank_and_guide.html" class="">EcoVadis — Blank Questionnaire & Guide</a>
+<a href="ecovadis_filled_response.html" class="">EcoVadis — Filled Response</a>
+<a href="ecovadis_score_estimate.html" class="">EcoVadis — Score Estimate & Gap Analysis</a>
+<a href="ca_climate_applicability_memo.html" class="">CA Climate Laws — Applicability Memo</a>
+<a href="sb253_blank_and_guide.html" class="">SB 253 — Blank Disclosure & Guide</a>
+<a href="sb253_filled_response.html" class="">SB 253 — Filled Disclosure</a>
+<a href="sb253_compliance_readiness.html" class="current">SB 253 — Compliance Readiness</a>
+<a href="sb261_blank_and_guide.html" class="">SB 261 — Blank Report & Guide</a>
+<a href="sb261_filled_response.html" class="">SB 261 — Filled Report</a>
+<a href="sb261_compliance_readiness.html" class="">SB 261 — Compliance Readiness</a></nav></div>
+<main>
+<h1>SB 253 — Compliance Readiness &amp; Penalty Exposure Assessment</h1>
+<p><strong>Basis:</strong> <code>sb253_filled_response.md</code>, assessed against the requirements and penalty
+structure in <code>../frameworks/sb253_sb261_structure.md</code>.</p>
+<blockquote>
+<p>Unlike the CDP/EcoVadis score estimates, this isn't a graded result — SB 253
+compliance is closer to pass/fail against a filing deadline, with a defined penalty
+(<strong>up to $500,000/reporting year</strong>) for non-filing or late filing. The useful output
+here is a readiness checklist and risk flag, not a score.</p>
+</blockquote>
+<h2>Readiness Checklist</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Status</th>
+<th>Risk if unresolved by Nov 10, 2026</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Applicability determined</td>
+<td>⚠️ Assumed, not confirmed</td>
+<td><strong>Highest real-world risk on this list.</strong> If the California-sourced-sales assumption in the applicability memo turns out to be wrong in the other direction — i.e., actual sales data later surfaces nexus that wasn't assumed — a company could miss a required filing entirely without knowing it was ever in scope. This must be resolved with real sales data before Nov 10, not assumed either way.</td>
+</tr>
+<tr>
+<td>Organizational boundary stated and consistent with other disclosures</td>
+<td>✅ Done</td>
+<td>None — matches the CDP response's boundary exactly</td>
+</tr>
+<tr>
+<td>Scope 1 emissions calculated, by source</td>
+<td>✅ Done</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Scope 2 emissions calculated, both methods</td>
+<td>✅ Done</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Methodology and emission factor sources documented</td>
+<td>✅ Done</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Third-party assurance obtained</td>
+<td>N/A for 2026</td>
+<td><strong>Becomes a hard requirement for the 2027 filing</strong> — see below</td>
+</tr>
+<tr>
+<td>Confidentiality/redaction review completed</td>
+<td>❌ Not done</td>
+<td>Low content risk given what's in this filing, but the <em>process</em> should exist before any submission, since the platform cannot un-publish</td>
+</tr>
+<tr>
+<td>Submission channel confirmed</td>
+<td>✅ Done — CDP-format reuse</td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<h2>The One Real Gap for 2026: Applicability, Not Data</h2>
+<p>The emissions data itself is in good shape — fully calculated, sourced, and
+boundary-consistent. The actual residual risk for this filing cycle is entirely upstream
+of the numbers: <strong>whether the company is even required to file at all is still an
+assumption, not a confirmed fact</strong>, per the applicability memo. Closing that out with
+real California-sourced-sales figures is the single action item that matters before
+Nov 10, 2026 — everything else on the data side is filing-ready.</p>
+<h2>The Real Priority for Next Cycle: Assurance Lead Time</h2>
+<p>Limited assurance becomes mandatory starting with the <strong>2027 filing</strong> (covering FY2026
+data), under one of several named standards (ISO 14064-3:2019, AA1000AS v3, AICPA AT-C
+210, ISAE 3410/3000, or ISSA 5000). Third-party assurance engagements typically need to
+be scoped and scheduled well before the data is finalized, not arranged at the last
+minute — and this company currently has <strong>no existing assurance relationship or process
+for any of its emissions data</strong> (the same gap already flagged independently in
+<code>cdp_score_estimate.md</code>). Practically, this means:
+- The 2026 filing (this one) is compliant without assurance.
+- The 2027 filing is <strong>not</strong> compliant without it, and the lead time to arrange a
+  credible assurance engagement (provider selection, scoping, data readiness) typically
+  runs several months — starting that process now, during the 2026 cycle, is the
+  realistic path to being ready, not waiting until the 2027 deadline approaches.</p>
+<h2>Penalty Exposure, As Filed</h2>
+<p>Assuming the data above is submitted on time with the confidentiality review completed:
+<strong>low exposure</strong> for this filing cycle specifically, since CARB's first-year enforcement
+discretion does not require assurance and the underlying data is complete and
+consistent. The exposure that exists is almost entirely about <em>whether this filing
+needed to happen at all</em> (the applicability question) rather than about the quality of
+what's been prepared.</p>
+</main>
+<footer>Climate Disclosure Practice Project &middot; Southern Provisions Distribution Co. (simulated) &middot; practice estimates, not official scores or legal advice</footer>
+</body>
+</html>
